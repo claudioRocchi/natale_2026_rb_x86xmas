@@ -156,6 +156,20 @@ h1{
     overflow:hidden;
 }
 
+.video-container {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.video-container video {
+    display: block;
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    background: #000;
+    border-radius: 15px;
+}
+
 .footer{
     text-align:center;
     margin-top:30px;
@@ -456,6 +470,28 @@ image:"images/day2.jpg",
     spotify:"https://open.spotify.com/embed/track/124Y9LPRCAz3q2OP0iCvcJ?utm_source=generator&si=afb21a8b87554936" 
      },
 
+        8:{
+    date:"8 Dicembre",
+    title:"Il battito più bello ❤️",
+    message:`Il numero 8 ha per noi hanno un significato speciale. E questo 8 dicembre è anche per lui: Federico. ❤️
+             Prima ancora di conoscerlo, abbiamo già un ricordo che non dimenticheremo mai.
+             Quel piccolo battito che abbiamo ascoltato per la prima volta e che, in un attimo, ha cambiato tutto.
+             Ciao piccolo, non vediamo l'ora di conoscerti. ❤️`,
+
+    video:"videos/day8.mp4",
+    
+    spotify:"https://open.spotify.com/embed/track/124Y9LPRCAz3q2OP0iCvcJ?utm_source=generator&si=afb21a8b87554936" 
+     },
+
+        9:{
+    date:"9 Dicembre",
+    title:"Un posto in cui non siamo ancora stati insieme",
+    message:`Londra ancora ci aspetta, amore.
+            E ti prometto che ci andremo il prima possibile ✈️`,
+    
+    spotify:"https://open.spotify.com/embed/track/124Y9LPRCAz3q2OP0iCvcJ?utm_source=generator&si=afb21a8b87554936" 
+     },
+
 };
 
 for(let i=2;i<=24;i++)
@@ -698,6 +734,22 @@ function openDay(
 
         media.appendChild(gallery);
     }
+
+if(data.video)
+   {
+    media.innerHTML += `
+        <div class="video-container">
+            <video
+                class="media"
+                controls
+                playsinline
+                preload="metadata">
+                <source src="${data.video}" type="video/mp4">
+                Il tuo browser non supporta la riproduzione video.
+            </video>
+        </div>
+    `;
+   }
 
     if(data.spotify)
     {
