@@ -312,7 +312,40 @@ h1{
     margin-top:0 !important;
     padding:4px !important;
 }
+
     
+/* Collage fotografico */
+.media-gallery.collage {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 125px;
+    gap: 8px;
+    margin-top: 20px;
+}
+
+.media-gallery.collage .media {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0;
+}
+
+/* Foto principale */
+.media-gallery.collage .media:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Smartphone */
+@media (max-width: 600px) {
+    .media-gallery.collage {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 115px;
+        gap: 7px;
+    }
+}
 
 </style>
 </head>
@@ -567,6 +600,95 @@ image:"images/day2.jpg",
     spotify:"https://open.spotify.com/embed/track/4eI0ncpnZuv4A3ssTJRSDY?utm_source=generator&si=ffefc76410d545e1" ,
 },
 
+    17:{
+    date:"17 Dicembre",
+    title:"Il giorno del sì 💍",
+    message:`Quel giorno eravamo bellissimi, emozionati, forse anche un po' agitati… ma soprattutto felici!
+             Tra sorrisi, balli, risate e qualche momento improbabile, abbiamo festeggiato una delle giornate più belle della nostra vita.
+             Riguardare queste foto mi fa venire voglia di rivivere tutto da capo. Naturalmente, sempre con te. ❤️`,
+
+    collage:true,
+
+    images:[
+        "images/day17_1.jpg",
+        "images/day17_2.jpg",
+        "images/day17_3.jpg",
+        "images/day17_4.jpg",
+        "images/day17_5.jpg",
+        "images/day17_6.jpg",
+        "images/day17_7.jpg",
+        "images/day17_8.jpg"
+    ]
+},
+
+    18:{
+    date:"18 Dicembre",
+    title:"Una canzone per noi 🎵",
+    message:`Ci sono canzoni che diventano un po' nostre.
+             Questa è una di quelle. La nostra dose di rock, quella che non poteva mancare nel nostro matrimonio🤘❤️`,
+
+    spotify:"https://open.spotify.com/embed/track/07q0QVgO56EorrSGHC48y3?utm_source=generator&si=79addcda552b4c9e" ,
+},
+
+19:{
+    date:"19 Dicembre",
+    title:"Noi, senza filtri",
+    message:`Per tutte le cose che fai.
+             Per quelle che dici.
+             E soprattutto per quelle che fai senza che nessuno te lo chieda ❤️`,
+
+    spotify:"https://open.spotify.com/embed/track/187quEwDls0DGzZDyYgERs?utm_source=generator&si=4d4dbe947eda4fd1" ,
+},
+
+    20:{
+    date:"20 Dicembre",
+    title:"Tutto quello che abbiamo costruito",
+    message:`Per tutte le cose che fai.
+             Per quelle che dici.
+             E soprattutto per quelle che fai senza che nessuno te lo chieda ❤️`,
+
+    spotify:"https://open.spotify.com/embed/track/187quEwDls0DGzZDyYgERs?utm_source=generator&si=4d4dbe947eda4fd1" ,
+},
+
+    21:{
+    date:"21 Dicembre",
+    /*title:"",*/
+    message:`Per tutte le cose che fai.
+             Per quelle che dici.
+             E soprattutto per quelle che fai senza che nessuno te lo chieda ❤️`,
+
+    spotify:"https://open.spotify.com/embed/track/187quEwDls0DGzZDyYgERs?utm_source=generator&si=4d4dbe947eda4fd1" ,
+},
+
+        22:{
+    date:"22 Dicembre",
+    /*title:"",*/
+    message:`Non so ancora quali saranno i prossimi ricordi, ma so con chi voglio continuare a crearli.`,
+
+    spotify:"https://open.spotify.com/embed/track/187quEwDls0DGzZDyYgERs?utm_source=generator&si=4d4dbe947eda4fd1" ,
+},
+
+    
+    23:{
+    date:"23 Dicembre",
+    title:"Meraviglioso ❤️",
+    message:`Tra due giorni è Natale. E quest'anno mi sembra tutto un po' più speciale.
+             Forse perché, per la prima volta, stiamo aspettando qualcuno che ancora non è qui con noi.`,
+
+    spotify:"https://open.spotify.com/embed/track/3fPsdxz17Zk7GIOxpGyc8C?utm_source=generator&si=0d20c1b4a470471c" ,
+},
+
+    24:{
+    date:"24 Dicembre",
+    title:"Buon Natale 🎅",
+    message:`Buon Natale, amore mio! ❤️
+            Quest'anno il Natale ha un sapore diverso. Siamo ancora in due, ma sappiamo già che presto saremo in tre.
+            Non so quali sorprese ci riserverà il futuro, ma so che non potrei desiderare compagna migliore con cui affrontarle.
+            Ti amo. E non vedo l'ora di vivere tutti i Natali che ci aspettano, insieme al nostro Federico.`,
+
+    spotify:"https://open.spotify.com/embed/track/5vFh8PXdDvyFLoUG1HwWpy?utm_source=generator&si=db114ca9519c4410" ,
+},
+
 };
 
 for(let i=2;i<=24;i++)
@@ -796,7 +918,9 @@ function openDay(
     if(imageList.length)
     {
         const gallery = document.createElement("div");
-        gallery.className = "media-gallery";
+        gallery.className = data.collage
+            ? "media-gallery collage"
+            : "media-gallery";
 
         imageList.forEach((src, index) => {
             const img = document.createElement("img");
